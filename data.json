@@ -1,6 +1,52 @@
 {
   "codes": [
     {
+      "code": "YWWE5J",
+      "platform": "B站",
+      "sourceName": "视频评论 · 112233gjfug",
+      "sourceUrl": "https://www.bilibili.com/video/BV1T41xzSEKE/?replyId=322265744993",
+      "snippet": "YWWE5J",
+      "foundAt": 1796799277226,
+      "status": "available",
+      "statusNote": "官方校验有效",
+      "expireAt": 1830182399,
+      "expireText": "",
+      "verified": true,
+      "hits": [
+        {
+          "source": "bilibili_comment",
+          "label": "B站评论",
+          "url": "https://www.bilibili.com/video/BV1T41xzSEKE/?replyId=322265744993",
+          "author": "112233gjfug",
+          "text": "YWWE5J"
+        }
+      ],
+      "id": 100
+    },
+    {
+      "code": "3AJP2A",
+      "platform": "B站",
+      "sourceName": "视频评论 · 本宫吃不饱",
+      "sourceUrl": "https://www.bilibili.com/video/BV17KykzLEQ4/?replyId=325452011456",
+      "snippet": "邀请码：3AJP2A 有效期至：2026-12-01=2013",
+      "foundAt": 1796799276352,
+      "status": "expired",
+      "statusNote": "分享者标注的有效期已过",
+      "expireAt": 1830182399,
+      "expireText": "2026-12-01",
+      "verified": true,
+      "hits": [
+        {
+          "source": "bilibili_comment",
+          "label": "B站评论",
+          "url": "https://www.bilibili.com/video/BV17KykzLEQ4/?replyId=325452011456",
+          "author": "本宫吃不饱",
+          "text": "邀请你认识一下小豆：你的主动个人助理，记住你的喜好，照顾你的日常。\n\n邀请码：3AJP2A\n有效期至：2026-12-01=2013\n\nhttps://activity.doubao.com/ug/invite-share/M-3AJP2A"
+        }
+      ],
+      "id": 99
+    },
+    {
       "code": "JWU2AS",
       "platform": "B站",
       "sourceName": "视频评论 · 家族有规定",
@@ -1195,24 +1241,24 @@
       "expireText": ""
     }
   ],
-  "syncedAt": 1796797610421,
+  "syncedAt": 1796799337788,
   "sources": {
     "channels": {
-      "B站": 39,
+      "B站": 41,
       "论坛": 1,
       "小红书": 19
     },
     "crawled": {
-      "B站": 32,
+      "B站": 16,
       "社区页": 0,
       "豆瓣": 0,
-      "Reddit": 0,
+      "Reddit": 15,
       "Quora": 0
     },
-    "verifiedOk": 26,
+    "verifiedOk": 15,
     "legacyVerified": 0,
-    "newThisRun": 4,
-    "elapsedSec": 77.5,
+    "newThisRun": 2,
+    "elapsedSec": 69.6,
     "errors": []
   }
 }
