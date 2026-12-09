@@ -1,0 +1,16 @@
+# 运行时状态，不要提交
+watch-seen.json
+
+# 可选 Cookie（含登录凭据），只在本机使用
+cookies.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store

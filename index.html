@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小豆邀请码 · 最新汇总</title>
+<style>
+:root{
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --ink:#14161a;
+  --ink-2:#4b5261;
+  --ink-3:#8a92a1;
+  --line:#e6e9ef;
+  --brand:#e8f1ff;
+  --brand-ink:#0a6cff;
+  --ok:#0f9d58;
+  --ok-bg:#e7f6ee;
+  --warn:#b26a00;
+  --warn-bg:#fff4e0;
+  --dead:#8a92a1;
+  --dead-bg:#f0f2f5;
+  --shadow:0 1px 2px rgba(20,22,26,.04),0 8px 24px rgba(20,22,26,.06);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1014;
+    --card:#161a21;
+    --ink:#eef1f6;
+    --ink-2:#a8b0be;
+    --ink-3:#6b7484;
+    --line:#242a34;
+    --brand:#16233a;
+    --brand-ink:#7db0ff;
+    --ok:#4cc38a;
+    --ok-bg:#12261d;
+    --warn:#e0a34c;
+    --warn-bg:#2a2110;
+    --dead:#6b7484;
+    --dead-bg:#1d222a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  transition:background .25s,color .25s;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+
+/* ---------- 顶部 ---------- */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+h1{font-size:26px;line-height:1.3;margin:0 0 6px;letter-spacing:-.4px;font-weight:700}
+h1 em{font-style:normal;color:var(--brand-ink)}
+.sub{margin:0;color:var(--ink-3);font-size:14px;max-width:640px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);
+  background:var(--card);border:1px solid var(--line);
+  padding:7px 13px;border-radius:999px;white-space:nowrap;flex:0 0 auto;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- 统计 ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.stat span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-3)}
+.stat.acc b{color:var(--ok)}
+.stat.dead b{color:var(--ink-3)}
+
+/* ---------- 工具条 ---------- */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.search{
+  flex:1 1 240px;display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;
+}
+.search svg{width:16px;height:16px;stroke:var(--ink-3);fill:none;stroke-width:2;flex:0 0 auto}
+.search input{border:0;outline:0;background:transparent;color:inherit;font-size:14px;width:100%;font-family:inherit}
+.search input::placeholder{color:var(--ink-3)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto;align-items:center}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;
+  transition:border-color .18s,background .18s,color .18s;white-space:nowrap;font-family:inherit;
+}
+.chip:hover{border-color:var(--ink-3)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.chip i{font-style:normal;opacity:.6;margin-left:5px;font-size:11.5px}
+.toggle{
+  display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);
+  cursor:pointer;user-select:none;white-space:nowrap;
+}
+.toggle input{accent-color:var(--ink);width:15px;height:15px;margin:0;cursor:pointer}
+
+/* ---------- 卡片 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:18px 18px 15px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:12px;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+  position:relative;overflow:hidden;
+}
+@media(hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-2px);border-color:var(--ink-3);box-shadow:0 6px 18px rgba(20,22,26,.09)}
+}
+.card.fresh::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ok)}
+.card.dead{opacity:.62}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+code.code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:22px;font-weight:700;letter-spacing:1.5px;cursor:pointer;
+  padding:3px 4px;margin:-3px -4px;border-radius:8px;color:var(--ink);
+  transition:background .16s;
+}
+code.code:hover{background:var(--brand)}
+code.code.copied{background:var(--ok-bg);color:var(--ok)}
+.tag{
+  font-size:11.5px;padding:3px 10px;border-radius:999px;white-space:nowrap;
+  background:var(--brand);color:var(--brand-ink);font-weight:600;
+}
+.meta{font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.meta a{color:var(--ink-3);text-decoration:none;border-bottom:1px dotted currentColor}
+.meta a:hover{color:var(--brand-ink);border-bottom-style:solid}
+.meta .exp{color:var(--warn);font-weight:600}
+.snippet{
+  font-size:13px;color:var(--ink-2);line-height:1.65;flex:1;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.state{
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:auto;
+  font-size:12px;padding:4px 10px;border-radius:999px;font-weight:600;
+}
+.state::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.state.ok{background:var(--ok-bg);color:var(--ok)}
+.state.warn{background:var(--warn-bg);color:var(--warn)}
+.state.dead{background:var(--dead-bg);color:var(--dead)}
+
+/* ---------- 空态 / 页脚 ---------- */
+.empty{
+  grid-column:1/-1;text-align:center;padding:64px 20px;color:var(--ink-3);
+  background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+}
+.empty b{display:block;color:var(--ink-2);font-size:15px;margin-bottom:6px;font-weight:600}
+.foot{margin:26px 0 0;color:var(--ink-3);font-size:12.5px;line-height:1.9;text-align:center}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:820px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:22px}
+  .wrap{padding:20px 16px 48px}
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .top{flex-direction:column;align-items:stretch}
+  .pill{align-self:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>小豆邀请码<em> · 最新汇总</em></h1>
+      <p class="sub">汇总网上公开分享的邀请码，逐个核对是否还能用，过期的自动标出来。</p>
+    </div>
+    <span class="pill"><span class="dot"></span>更新于 <span id="syncTime">2026-12-09 14:26</span></span>
+  </header>
+
+  <section class="stats">
+    <div class="stat acc"><b id="stAvailable">—</b><span>现在可用</span></div>
+    <div class="stat"><b id="stFresh">—</b><span>今天新发现</span></div>
+    <div class="stat"><b id="stTotal">—</b><span>收录总数</span></div>
+    <div class="stat dead"><b id="stDead">—</b><span>已失效</span></div>
+  </section>
+
+  <div class="bar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      <input id="kw" type="search" placeholder="搜索邀请码或关键词" autocomplete="off">
+    </label>
+    <div class="chips" id="chips"></div>
+    <label class="toggle"><input type="checkbox" id="hideDead" checked>隐藏已失效</label>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <p class="foot">
+    点击邀请码即可复制。邀请码大多只能用一次、几天内过期，先到先得，能不能用请以实际填写结果为准。<br>
+    「现在可用」表示该码在官方接口里存在且未过期，不代表一定没被别人用掉；「有效至」是分享者自己写的时间。
+  </p>
+</div>
+
+<script>
+var FRESH_MS = 24 * 60 * 60 * 1000;
+var codes = [{"code": "JWU2AS", "platform": "B站", "sourceName": "视频评论 · 家族有规定", "sourceUrl": "https://www.bilibili.com/video/BV1QbkszmEZ2/?replyId=322205423009", "snippet": "邀请码：JWU2AS 有效期至：2026-12-07 00:28", "foundAt": 1796797542257, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-07 00:28"}, {"code": "CX6NVY", "platform": "B站", "sourceName": "视频评论 · 风之伤呀", "sourceUrl": "https://www.bilibili.com/video/BV1QbkszmEZ2/?replyId=326027021456", "snippet": "CX6NVY", "foundAt": 1796797542257, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "EXYH7Y", "platform": "B站", "sourceName": "视频评论 · 风之伤呀", "sourceUrl": "https://www.bilibili.com/video/BV1QbkszmEZ2/?replyId=326027021456", "snippet": "邀请码：EXYH7Y", "foundAt": 1796797542257, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "ZJGJSR", "platform": "B站", "sourceName": "视频评论 · 风之伤呀", "sourceUrl": "https://www.bilibili.com/video/BV1QbkszmEZ2/?replyId=326027072016", "snippet": "邀请码：ZJGJSR 有效期至：2026-12-06 08:51", "foundAt": 1796797542257, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-06 08:51"}, {"code": "RKXM4A", "platform": "B站", "sourceName": "视频评论 · 乔乔乔乔2号", "sourceUrl": "https://www.bilibili.com/video/BV1g61VzpEjn/?replyId=325487654576", "snippet": "邀请码：RKXM4A 有效期至：2026-12-01 14:22", "foundAt": 1796796016976, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-01 14:22"}, {"code": "9G6823", "platform": "B站", "sourceName": "视频评论 · 仔么物语", "sourceUrl": "https://www.bilibili.com/video/BV1g61VzpEjn/?replyId=321668714161", "snippet": "邀请码：9G6823 有效期至：2026-12-01 16:39", "foundAt": 1796796016976, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-01 16:39"}, {"code": "CA3KYL", "platform": "B站", "sourceName": "视频评论 · 行秒", "sourceUrl": "https://www.bilibili.com/video/BV1g61VzpEjn/?replyId=325530476592", "snippet": "邀请码：CA3KYL 有效期至：2026-12-01 21:49", "foundAt": 1796796016976, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-01 21:49"}, {"code": "973QEE", "platform": "B站", "sourceName": "视频评论 · 尐熊゜", "sourceUrl": "https://www.bilibili.com/video/BV1g61VzpEjn/?replyId=321672851697", "snippet": "接力返码 邀请码：973QEE 有效期至：2026-12-01 17:22", "foundAt": 1796796016976, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-01 17:22"}, {"code": "AYQNVA", "platform": "B站", "sourceName": "视频评论 · Windows95Plus", "sourceUrl": "https://www.bilibili.com/video/BV1g61VzpEjn/?replyId=321843666945", "snippet": "邀请码：AYQNVA 有效期至：2026-12-03 12:36", "foundAt": 1796796016976, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-03 12:36"}, {"code": "MPVLN6", "platform": "B站", "sourceName": "视频评论 · Nexus-", "sourceUrl": "https://www.bilibili.com/video/BV1ba1XzcEvw/?replyId=325895166928", "snippet": "邀请码：MPVLN6 有效期至：2026-12-05 16:29", "foundAt": 1796796016711, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-05 16:29"}, {"code": "CJKWLY", "platform": "B站", "sourceName": "视频评论 · PSY冰灵", "sourceUrl": "https://www.bilibili.com/video/BV1ba1XzcEvw/?replyId=326021011760", "snippet": "CJKWLY", "foundAt": 1796796016711, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "9HJDRS", "platform": "B站", "sourceName": "视频评论 · 柱柱柱先生", "sourceUrl": "https://www.bilibili.com/video/BV1ba1XzcEvw/?replyId=326018855104", "snippet": "邀请码：9HJDRS 有效期至：12-05 08:47", "foundAt": 1796796016711, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "4LM8P5", "platform": "B站", "sourceName": "视频评论 · 番茄1337", "sourceUrl": "https://www.bilibili.com/video/BV1ba1XzcEvw/?replyId=326188968416", "snippet": "邀请码：4LM8P5 有效期至：2026-12-08 11:12", "foundAt": 1796796016711, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-08 11:12"}, {"code": "PD5H3H", "platform": "B站", "sourceName": "视频评论 · 柱柱柱先生", "sourceUrl": "https://www.bilibili.com/video/BV1ba1XzcEvw/?replyId=326174703216", "snippet": "邀请码：PD5H3H 有效期至：12-06 11:12", "foundAt": 1796796016711, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "ABDKER", "platform": "B站", "sourceName": "视频评论 · 柱柱柱先生", "sourceUrl": "https://www.bilibili.com/video/BV1ba1XzcEvw/?replyId=326015907936", "snippet": "邀请码：ABDKER 有效期至：12-04 21:18", "foundAt": 1796796016711, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "MCAAW6", "platform": "B站", "sourceName": "视频评论 · 火风险大号", "sourceUrl": "https://www.bilibili.com/video/BV1ba1XzcEvw/?replyId=322498964737", "snippet": "我也有邀请码MCAAW6", "foundAt": 1796796016711, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "LA5J72", "platform": "B站", "sourceName": "视频评论 · foxbutter", "sourceUrl": "https://www.bilibili.com/video/BV1B2k8zrECU/?replyId=326075939744", "snippet": "邀请码：LA5J72 有效期至：2026-12-07 11:27", "foundAt": 1796796016295, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-07 11:27"}, {"code": "994ZS9", "platform": "B站", "sourceName": "视频评论 · Missing2019", "sourceUrl": "https://www.bilibili.com/video/BV1B2k8zrECU/?replyId=322232642305", "snippet": "邀请码：994ZS9 有效期至：2026-12-07 10:12", "foundAt": 1796796016295, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-07 10:12"}, {"code": "PZGLE8", "platform": "B站", "sourceName": "视频评论 · 大漠落日余晖", "sourceUrl": "https://www.bilibili.com/video/BV1i21czfEwA/?replyId=322142471041", "snippet": "PZGLE8 分享个邀请码", "foundAt": 1796795827288, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "Z4JAAE", "platform": "B站", "sourceName": "视频评论 · neonquiet", "sourceUrl": "https://www.bilibili.com/video/BV1Z3yyzUE6i/?replyId=322041018225", "snippet": "Z4JAAE 还有3次可用", "foundAt": 1796795827181, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "BZ5NDA", "platform": "B站", "sourceName": "视频评论 · 文五年生", "sourceUrl": "https://www.bilibili.com/video/BV1g61VzpEjn/?replyId=321842682209", "snippet": "邀请码：BZ5NDA 有效期至：2026-12-01 19:51", "foundAt": 1796795678380, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-01 19:51"}, {"code": "Y8BKKD", "platform": "B站", "sourceName": "视频评论 · 十一号机器", "sourceUrl": "https://www.bilibili.com/video/BV1g61VzpEjn/?replyId=326004655808", "snippet": "邀请码：Y8BKKD 有效期至：2026-12-06 18:31", "foundAt": 1796795678380, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-06 18:31"}, {"code": "NFPQ9A", "platform": "B站", "sourceName": "视频评论 · 小孟少吃点", "sourceUrl": "https://www.bilibili.com/video/BV1g61VzpEjn/?replyId=325510929616", "snippet": "接力返码 邀请码：NFPQ9A 有效期至：2026-12-01 18:34", "foundAt": 1796795678380, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-01 18:34"}, {"code": "RAVQMF", "platform": "B站", "sourceName": "视频评论 · 爱好龙黑化", "sourceUrl": "https://www.bilibili.com/video/BV1eE1jzPEPX/?replyId=322573410161", "snippet": "邀请码：RAVQMF", "foundAt": 1796794660034, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "Y9YX5Z", "platform": "B站", "sourceName": "视频评论 · IMTHINKIN", "sourceUrl": "https://www.bilibili.com/video/BV1ba1XzcEvw/?replyId=321921992433", "snippet": "邀请码：Y9YX5Z 有效期至：2026-12-04 06:53", "foundAt": 1796794659817, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-04 06:53"}, {"code": "YTHFKR", "platform": "B站", "sourceName": "视频评论 · SYSTEM-Win14-DZY", "sourceUrl": "https://www.bilibili.com/video/BV1N3CAzyEej/?replyId=326128234928", "snippet": "邀请码：YTHFKR 有效期至：2026-12-07 20:21", "foundAt": 1796794659797, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-07 20:21"}, {"code": "AYSF2A", "platform": "B站", "sourceName": "视频评论 · 泽么克", "sourceUrl": "https://www.bilibili.com/video/BV1XskpzkER7/?replyId=322193797553", "snippet": "给你 邀请码：AYSF2A 有效期至：2026-12-06 22:22", "foundAt": 1796794659795, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-06 22:22"}, {"code": "F6DEZW", "platform": "B站", "sourceName": "视频评论 · 泽么克", "sourceUrl": "https://www.bilibili.com/video/BV1XskpzkER7/?replyId=322193797553", "snippet": "给你邀请码：F6DEZW 有效期至：2026-12-06 22:22", "foundAt": 1796794659795, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-06 22:22"}, {"code": "WBFQ5K", "platform": "B站", "sourceName": "视频评论 · 二世轮回", "sourceUrl": "https://www.bilibili.com/video/BV1XskpzkER7/?replyId=322209998993", "snippet": "邀请码：WBFQ5K 有效期至：2026-12-07 01:28", "foundAt": 1796794659795, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-07 01:28"}, {"code": "W5T297", "platform": "B站", "sourceName": "视频评论 · 05A0706_official", "sourceUrl": "https://www.bilibili.com/video/BV1QbkszmEZ2/?replyId=322288968737", "snippet": "邀请码：W（删掉）5T（删掉）297 有效期至：2026-12-07 20:08", "foundAt": 1796794659791, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-07 20:08"}, {"code": "PKVS2P", "platform": "B站", "sourceName": "视频评论 · 緋田伊勢", "sourceUrl": "https://www.bilibili.com/video/BV1QbkszmEZ2/?replyId=322266053585", "snippet": "邀请码：PKVS2P 有效期至：2026-12-07 16:40", "foundAt": 1796794659791, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-07 16:40"}, {"code": "E2MGFR", "platform": "B站", "sourceName": "视频评论 · 念佳思故渊", "sourceUrl": "https://www.bilibili.com/video/BV18JC3z3EBP/?replyId=322556998673", "snippet": "邀请码：E2MGFR", "foundAt": 1796794659409, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "P49S2D", "platform": "B站", "sourceName": "视频评论 · 念佳思故渊", "sourceUrl": "https://www.bilibili.com/video/BV18JC3z3EBP/?replyId=322578530033", "snippet": "邀请码：P49S2D", "foundAt": 1796794659409, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "XT6XY9", "platform": "B站", "sourceName": "视频评论 · QWER雷霆", "sourceUrl": "https://www.bilibili.com/video/BV1B2k8zrECU/?replyId=326117212352", "snippet": "XT6XY9", "foundAt": 1796794659370, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "VD2JCH", "platform": "B站", "sourceName": "视频评论 · 破月残星", "sourceUrl": "https://www.bilibili.com/video/BV1B2k8zrECU/?replyId=326072439632", "snippet": "邀请码：VD2JCH 有效期至：2026-12-05 14:39", "foundAt": 1796794659370, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-05 14:39"}, {"code": "GZ6NZR", "platform": "B站", "sourceName": "视频评论 · sivejdbxidhs", "sourceUrl": "https://www.bilibili.com/video/BV1rgkiz8Eo4/?replyId=326397840176", "snippet": "邀请码：GZ6NZR", "foundAt": 1796794659026, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "K6PDMF", "platform": "B站", "sourceName": "视频评论 · 燎岚Ryoran", "sourceUrl": "https://www.bilibili.com/video/BV1rgkiz8Eo4/?replyId=326072436864", "snippet": "邀请码：K6PDMF 有效期至：2026-12-07 11:03", "foundAt": 1796794659026, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-07 11:03"}, {"code": "F8S2SA", "platform": "B站", "sourceName": "视频评论 · 韦6韦", "sourceUrl": "https://www.bilibili.com/video/BV1bg1MzqEs2/?replyId=326001801392", "snippet": "邀请码：F8S2SA 有效期至：2026-12-06 18:08", "foundAt": 1796794659023, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-12-06 18:08"}, {"code": "DZHCB2", "platform": "B站", "sourceName": "视频评论 · 哈哈哈计算机等级的", "sourceUrl": "https://www.bilibili.com/video/BV1bg1MzqEs2/?replyId=325429647536", "snippet": "来，我来给你小豆邀请码 邀请码：DZHCB2 有效期至：2026-11-30 22:29", "foundAt": 1796794659022, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-11-30 22:29"}, {"code": "SQ9WPU", "platform": "论坛", "sourceName": "技术帖", "sourceUrl": "https://linux.do/t/topic/3232250?page=2", "snippet": "豆 App，挺顺手的，邀请你一起来用。成功邀请一位好友就能获得 2400 额度，邀请码：SQ9WPU，复制粘贴就能填～", "foundAt": 1795565759082, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "N89CCE", "platform": "小红书", "sourceName": "图文笔记 · 胶带《小豆码放这了，蹲的来》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26（时刻被遮挡），还可使用 1 次", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1796227157, "expireText": "2026-11-26"}, {"code": "CACM9P", "platform": "小红书", "sourceName": "图文笔记 · 美美桑《有宝子需要小豆邀请码吗》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 13:57，还可使用 1 次", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1796227165, "expireText": "2026-11-26 13:57"}, {"code": "HBB425", "platform": "小红书", "sourceName": "图文笔记 · 万年萌《我也有小豆的邀请码啦》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 19:23，还可使用 1 次", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-11-26 19:23"}, {"code": "8REFFZ", "platform": "小红书", "sourceName": "图文笔记 · 阿茹《谁还没有小豆的邀请码？》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "正文：小豆的码：8REFFZ", "foundAt": 1795543080000, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "AZVHEZ", "platform": "小红书", "sourceName": "图文笔记 · 小猫咪《快来拿小豆的邀请码！》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 15:36", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1796227169, "expireText": "2026-11-26 15:36"}, {"code": "76URAY", "platform": "小红书", "sourceName": "图文笔记 · 阿茹《小豆邀请码放这了，需要的自取》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 14:17，还可使用 1 次", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1796227168, "expireText": "2026-11-26 14:17"}, {"code": "VHNL9U", "platform": "小红书", "sourceName": "图文笔记 · 天冷视力差《小豆邀请码自取》评论区", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "作者在评论区分享", "foundAt": 1795543080000, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "7KMKPE", "platform": "小红书", "sourceName": "图文笔记 · 天冷视力差《小豆邀请码自取》评论区", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "原文小写；评论区反馈“也不行”，可能已被使用", "foundAt": 1795543080000, "status": "unknown", "statusNote": "官方接口未确认", "expireAt": 0, "expireText": ""}, {"code": "C8AENA", "platform": "小红书", "sourceName": "图文笔记 · 须弥学问《先说好，手快的拿！》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 17:27，还可使用 1 次", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-11-26 17:27"}, {"code": "NEDGKL", "platform": "小红书", "sourceName": "图文笔记 · 不要再睡着了《想要小豆邀请码的快来！》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 16:12", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1796227152, "expireText": "2026-11-26 16:12"}, {"code": "FM7NAJ", "platform": "小红书", "sourceName": "图文笔记 · 文书壹言《字节出了一个私人助理小豆（附邀请码）》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 17:38，还可使用 1 次", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-11-26 17:38"}, {"code": "XWDGCT", "platform": "小红书", "sourceName": "图文笔记 · 二一《我的小豆邀请码放在这里了》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "图片“邀请好友领额度”面板", "foundAt": 1795543080000, "status": "expired", "statusNote": "官方接口显示已过期", "expireAt": 1796227167, "expireText": ""}, {"code": "9DXQ33", "platform": "小红书", "sourceName": "图文笔记 · 藏谋《多出来一个小豆邀请码！》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 16:31，还可使用 1 次", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-11-26 16:31"}, {"code": "GRZ844", "platform": "小红书", "sourceName": "图文笔记 · 清宛禾《分享！小豆邀请码》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 13:57，还可使用 1 次", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1796227168, "expireText": "2026-11-26 13:57"}, {"code": "UWC4GK", "platform": "小红书", "sourceName": "图文笔记 · lucky《新上的小豆邀请码放这儿啦》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 17:46", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-11-26 17:46"}, {"code": "V52NC7", "platform": "小红书", "sourceName": "图文笔记 · 壹《给大家分享下小豆的邀请码》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 17:40，还可使用 1 次", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-11-26 17:40"}, {"code": "D7J6PQ", "platform": "小红书", "sourceName": "图文笔记 · 芋泥薯薯《恭喜你马上要领到小豆邀请码了！》评论区", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "评论区分享：新鲜的，手慢无", "foundAt": 1795543080000, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}, {"code": "QL893Q", "platform": "小红书", "sourceName": "图文笔记 · 芋泥薯薯《恭喜你马上要领到小豆邀请码了！》", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "有效期至 2026-11-26 12:05，还可使用 1 次", "foundAt": 1795543080000, "status": "expired", "statusNote": "分享者标注的有效期已过", "expireAt": 1830182399, "expireText": "2026-11-26 12:05"}, {"code": "C5WMP8", "platform": "小红书", "sourceName": "图文笔记 · 大反派z《求小豆邀请码》评论区", "sourceUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E8%B1%86%E9%82%80%E8%AF%B7%E7%A0%81&source=web_search_result_notes&type=51", "snippet": "评论区有人回复“不行”，可能已被使用", "foundAt": 1795543080000, "status": "available", "statusNote": "官方校验有效", "expireAt": 1830182399, "expireText": ""}];
+var syncedMs = 1796797610421;
+var filter = '全部';
+var keyword = '';
+var hideDead = true;
+
+/* 页面上不出现具体平台名，统一用「内容类型」来称呼来源 */
+var SOURCE_LABEL = {
+  '小红书': '图文笔记',
+  'B站': '视频评论',
+  'bilibili': '视频评论',
+  'Threads': '海外动态',
+  'X': '海外动态',
+  'Twitter': '海外动态',
+  '论坛': '技术帖',
+  'LINUX DO': '技术帖',
+  '微博': '热门动态',
+  '知乎': '问答',
+  '贴吧': '兴趣帖',
+  '微信公众号': '公众号',
+  '抖音': '短视频',
+  '豆瓣': '小组话题',
+  'Reddit': '海外帖子',
+  'Quora': '海外问答',
+  '其他': '社区分享'
+};
+var PREFIXES = ['微信公众号', '小红书', 'LINUX DO', 'Threads', 'Twitter', 'Reddit', 'Quora', 'B站', '微博', '知乎', '贴吧', '抖音', '豆瓣', '论坛', 'X'];
+
+function labelOf(p) {
+  if (!p) return '社区分享';
+  return SOURCE_LABEL[p] || p;
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function fmt(ms){
+  if(!ms) return '—';
+  var d = new Date(ms);
+  return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate())
+    + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function ago(ms){
+  if(!ms) return '';
+  var s = Math.floor((Date.now() - ms) / 1000);
+  if(s < 60) return '刚刚';
+  if(s < 3600) return Math.floor(s/60) + ' 分钟前';
+  if(s < 86400) return Math.floor(s/3600) + ' 小时前';
+  return Math.floor(s/86400) + ' 天前';
+}
+function platformOf(c){
+  var p = c.platform || '';
+  if(p) return labelOf(p);
+  var n = c.sourceName || '';
+  if(n.indexOf('小红书') === 0) return '图文笔记';
+  if(n.indexOf('LINUX DO') >= 0 || n.indexOf('论坛') >= 0) return '技术帖';
+  return '社区分享';
+}
+/* 把来源名里带的平台前缀去掉，只留对用户有意义的描述 */
+function displaySource(c){
+  var n = String(c.sourceName || '').trim();
+  for (var i = 0; i < PREFIXES.length; i++) {
+    var p = PREFIXES[i];
+    if (n.indexOf(p) === 0) {
+      n = n.slice(p.length).replace(/^[\s·\-—:：|]+/, '').trim();
+      break;
+    }
+  }
+  return n || platformOf(c);
+}
+function stateOf(c){
+  var s = c.status || 'unknown';
+  if(s === 'available') return {cls:'ok', text:'现在可用'};
+  if(s === 'expired') return {cls:'dead', text:'已失效'};
+  if(s === 'used') return {cls:'dead', text:'已被使用'};
+  return {cls:'warn', text:'未核实'};
+}
+function isDead(c){
+  return c.status === 'expired' || c.status === 'used';
+}
+function sortCodes(list){
+  var order = {available: 0, unknown: 1, expired: 2, used: 2};
+  return list.slice().sort(function(a, b){
+    var d = (order[a.status] === undefined ? 1 : order[a.status])
+          - (order[b.status] === undefined ? 1 : order[b.status]);
+    if(d) return d;
+    return (b.foundAt || 0) - (a.foundAt || 0);
+  });
+}
+function visible(){
+  var out = codes;
+  if(hideDead) out = out.filter(function(c){ return !isDead(c); });
+  if(filter !== '全部') out = out.filter(function(c){ return platformOf(c) === filter; });
+  if(keyword){
+    var k = keyword.toLowerCase();
+    out = out.filter(function(c){
+      return (c.code||'').toLowerCase().indexOf(k) >= 0
+        || (c.sourceName||'').toLowerCase().indexOf(k) >= 0
+        || (c.snippet||'').toLowerCase().indexOf(k) >= 0;
+    });
+  }
+  return sortCodes(out);
+}
+function cardHtml(c){
+  var st = stateOf(c);
+  var dead = isDead(c);
+  var fresh = !dead && (Date.now() - (c.foundAt||0)) < FRESH_MS;
+  var url = c.sourceUrl || '';
+  var src = esc(displaySource(c));
+  var link = url
+    ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + src + '</a>'
+    : src;
+  var expDate = (c.expireText || '').replace(/^\d{4}-/, '');
+  var exp = expDate ? '<span class="exp">有效至 ' + esc(expDate) + '</span>' : '';
+  var snippet = (c.snippet || '')
+    .replace(/有效期至\s*[：:]?\s*[0-9\-:\s]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s，,。；;：:]+/, '')
+    .trim();
+  var plain = snippet.replace(/邀请码\s*[：:]?\s*/g, '').replace(/[\s，,。]/g, '');
+  var note = (!snippet || plain === c.code) ? '' : '<div class="snippet">' + esc(snippet) + '</div>';
+  return '<article class="card' + (fresh ? ' fresh' : '') + (dead ? ' dead' : '') + '">'
+    + '<div class="card-top">'
+    +   '<code class="code" data-code="' + esc(c.code) + '" title="点击复制">' + esc(c.code) + '</code>'
+    +   '<span class="tag">' + esc(platformOf(c)) + '</span>'
+    + '</div>'
+    + '<div class="meta"><span>' + link + '</span><span>' + esc(ago(c.foundAt)) + '</span>' + exp + '</div>'
+    + note
+    + '<span class="state ' + st.cls + '">' + st.text + '</span>'
+    + '</article>';
+}
+function render(){
+  var list = visible();
+  var grid = document.getElementById('grid');
+  grid.innerHTML = list.length
+    ? list.map(cardHtml).join('')
+    : '<div class="empty"><b>没有符合条件的邀请码</b>换个关键词，或取消「隐藏已失效」</div>';
+
+  var avail = 0, fresh = 0, deadCount = 0;
+  var counts = {};
+  codes.forEach(function(c){
+    var p = platformOf(c);
+    counts[p] = (counts[p] || 0) + 1;
+    if(c.status === 'available') avail++;
+    else if(isDead(c)) deadCount++;
+    if((Date.now() - (c.foundAt||0)) < FRESH_MS) fresh++;
+  });
+  document.getElementById('stAvailable').textContent = avail;
+  document.getElementById('stFresh').textContent = fresh;
+  document.getElementById('stTotal').textContent = codes.length;
+  document.getElementById('stDead').textContent = deadCount;
+
+  var names = Object.keys(counts).sort(function(a,b){ return counts[b] - counts[a]; });
+  var totalShown = hideDead ? codes.length - deadCount : codes.length;
+  var html = '<button class="chip' + (filter==='全部'?' on':'') + '" data-f="全部">全部<i>' + totalShown + '</i></button>';
+  names.forEach(function(p){
+    var n = counts[p];
+    if(hideDead){
+      n = codes.filter(function(c){ return platformOf(c) === p && !isDead(c); }).length;
+    }
+    if(!n) return;
+    html += '<button class="chip' + (filter===p?' on':'') + '" data-f="' + esc(p) + '">'
+      + esc(p) + '<i>' + n + '</i></button>';
+  });
+  document.getElementById('chips').innerHTML = html;
+  document.getElementById('syncTime').textContent = fmt(syncedMs);
+}
+
+function copyText(text, el){
+  var done = function(){
+    var old = el.textContent;
+    el.classList.add('copied');
+    el.textContent = '已复制';
+    setTimeout(function(){ el.textContent = old; el.classList.remove('copied'); }, 1400);
+  };
+  var fallback = function(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch(err) {}
+    document.body.removeChild(ta);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else { fallback(); }
+}
+
+document.getElementById('chips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip');
+  if(!b) return;
+  filter = b.getAttribute('data-f');
+  render();
+});
+document.getElementById('kw').addEventListener('input', function(e){
+  keyword = e.target.value.trim();
+  render();
+});
+document.getElementById('hideDead').addEventListener('change', function(e){
+  hideDead = e.target.checked;
+  render();
+});
+document.getElementById('grid').addEventListener('click', function(e){
+  var el = e.target.closest('code.code');
+  if(!el) return;
+  copyText(el.getAttribute('data-code'), el);
+});
+
+function tick(){
+  fetch('data.json?v=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(!data || !data.codes) return;
+      if(JSON.stringify(data.codes) !== JSON.stringify(codes)){
+        codes = data.codes;
+        if(data.syncedAt) syncedMs = data.syncedAt;
+        render();
+      }
+    })
+    .catch(function(){});
+}
+render();
+setInterval(tick, 20000);
+</script>
+</body>
+</html>
