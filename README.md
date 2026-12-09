@@ -32,7 +32,7 @@
 ### macOS / Linux
 
 ```bash
-python3 start.py          # 抓取 → 生成页面 → 打开浏览器
+python3 start.py            # 抓取 → 生成页面 → 打开浏览器
 python3 start.py --no-open  # 只生成，不打开浏览器（无桌面环境时用）
 ```
 
@@ -54,56 +54,11 @@ python3 start.py --no-open  # 只生成，不打开浏览器（无桌面环境�
 
 更详细的机器可读说明见 [`AGENTS.md`](AGENTS.md)。
 
-## 项目结构
+## 收录范围
 
-```
-├── 启动.bat          Windows 一键启动
-├── 挂机监控.bat       Windows 挂机监控
-├── 停止.bat           Windows 停止后台任务
-├── start.py          一键启动逻辑（按需抓取 → 生成 → 打开浏览器）
-├── stop.py           停止后台任务
-├── collector.py      多渠道采集 + 官方校验 + 与主项目数据合并
-├── gen.py            读取 data.json，注入 template.html 生成 index.html
-├── template.html     页面模板（样式与脚本内联，改外观改这里）
-├── watch.py          新码监控提醒
-├── data.json         数据快照（提交在仓库里，开箱即可用）
-├── index.html        生成的单文件页面（样式脚本内联，无外部依赖）
-├── AGENTS.md         给 AI 助手的部署与修改说明
-└── LICENSE           MIT
-```
+覆盖国内外主要的内容社区和讨论区，包括图文分享、短视频评论、问答、兴趣社区、技术论坛和海外社区等渠道。页面上统一用「图文笔记 / 视频评论 / 技术帖 / 问答 / 海外帖子」这类内容类型来标注来源。
 
-## 渠道
-
-本项目以静态快照项目 `xiaodou-invite-codes`（`data.json` + `gen.py` 渲染）为主体，
-并入另外两个开源项目的两项能力：**多渠道采集**（[`Jimeng5Xingchen/xiaodou-codes`](https://github.com/Jimeng5Xingchen/xiaodou-codes)）
-和 **新码监控提醒**（[`FizzEat/xiaodou-invite-watch`](https://github.com/FizzEat/xiaodou-invite-watch)）。
-
-**已有渠道（沿用主项目数据，采集逻辑不在本仓库重复实现）**
-
-| 渠道 | 页面显示为 |
-|---|---|
-| 小红书 | 图文笔记 |
-| Threads | 海外动态 |
-| 论坛（LINUX DO） | 技术帖 |
-
-**新增渠道（主项目没有的）**
-
-| 渠道 | 页面显示为 | 抓取方式 |
-|---|---|---|
-| B站 | 视频评论 / 视频简介 / 视频标题 | 搜索页找视频 → 官方 `view` 接口读简介 → 评论区接口读评论（风控失败时回退旧接口） |
-| 微博 / 知乎 / 贴吧 / 微信公众号 / 抖音 | 热门动态 / 问答 / 兴趣帖 / 公众号 / 短视频 | 公开搜索页，只取「小豆 / 邀请码 / 豆包」上下文附近的候选码 |
-| 豆瓣小组 | 小组话题 | 讨论搜索 + 话题详情页正文与评论区 |
-| Reddit | 海外帖子 | PullPush 归档接口为主，Reddit 官方 JSON 兜底 |
-| Quora | 海外问答 | 站内搜索 + Bing `site:quora.com` 双通道 |
-
-新增渠道抓到的候选码，**必须通过官方接口校验才入库**。匿名抓取常混入脚本哈希、
-随机字符串等噪音，这一步能把它们全部挡掉。另外做了「单个页面最多收录 3 个码」的限制，
-避免某个刷屏帖把结果刷满。
-
-### 可选：填 Cookie 提高命中率
-
-部分站点的匿名访问会被登录墙拦住。想抓到更多，可在项目根目录新建 `cookies.json`
-（只在本机使用，已在 `.gitignore` 里，不会被提交）：
+想抓到更多，可以在项目根目录新建 `cookies.json`（只在本机使用，不会被提交），填上你自己浏览器的登录信息：
 
 ```json
 {
@@ -129,10 +84,29 @@ python3 start.py --no-open  # 只生成，不打开浏览器（无桌面环境�
 4. **生成**：`gen.py` 把数据注入 `template.html`，输出单文件 `index.html`。
 5. **查看**：页面每 20 秒检查一次 `data.json`，有更新会自动刷新。
 
+## 项目结构
+
+```
+├── 启动.bat          Windows 一键启动
+├── 挂机监控.bat       Windows 挂机监控
+├── 停止.bat           Windows 停止后台任务
+├── start.py          一键启动逻辑（按需抓取 → 生成 → 打开浏览器）
+├── stop.py           停止后台任务
+├── collector.py      多渠道采集 + 官方校验 + 数据合并
+├── gen.py            读取 data.json，注入 template.html 生成 index.html
+├── template.html     页面模板（样式与脚本内联，改外观改这里）
+├── watch.py          新码监控提醒
+├── data.json         数据快照（随仓库提交，开箱即可用）
+├── index.html        生成的单文件页面（样式脚本内联，无外部依赖）
+├── AGENTS.md         给 AI 助手的部署与修改说明
+└── LICENSE           MIT
+```
+
 ## 命令行
 
 ```bash
 python start.py                      # 一键：按需抓取 → 生成 → 打开浏览器
+python start.py --force --no-open    # 强制重新抓取，只生成页面不打开浏览器
 python collector.py                  # 只抓取 + 官方校验，写回 data.json
 python gen.py                        # 只用 data.json 渲染 index.html
 python watch.py --watch --notify     # 挂机监控 + 系统通知
@@ -142,16 +116,14 @@ python stop.py                       # 停止后台任务
 | 参数 | 作用 |
 |---|---|
 | `collector.py --no-verify` | 跳过官方校验（更快，但噪音码也会入库） |
-| `collector.py --verify-limit N` | 本轮最多校验多少个新渠道候选码（默认 40） |
-| `collector.py --legacy-verify-limit N` | 最多给多少条主项目原有码补官方校验（默认 20） |
+| `collector.py --verify-limit N` | 本轮最多校验多少个候选码（默认 40） |
 | `collector.py --dry-run` | 只打印结果，不写文件 |
-| `start.py --no-open` | 只生成页面，不打开浏览器 |
 | `watch.py --fresh-minutes 30` | 把「新码」的时间窗口放宽到 30 分钟 |
 | `watch.py --interval 60` | 轮询间隔（秒，最小 30） |
 
 ## 数据格式
 
-`data.json` 与主项目保持兼容，新增字段都有默认值：
+`data.json`：
 
 ```json
 {
@@ -180,8 +152,8 @@ python stop.py                       # 停止后台任务
 | 字段 | 说明 |
 |---|---|
 | `code` | 6 位邀请码 |
-| `platform` | 内部渠道标识（小红书 / B站 / 论坛 …），仅用于筛选，不在页面展示 |
-| `sourceName` | 页面展示的来源名，已统一为中性描述 |
+| `platform` | 内部渠道标识，仅用于筛选，不在页面展示 |
+| `sourceName` | 页面展示的来源名，统一为中性描述 |
 | `sourceUrl` | 原帖链接 |
 | `snippet` | 分享者的原始文案（已去掉分享链接和话术） |
 | `foundAt` | 发现时间（毫秒时间戳） |
